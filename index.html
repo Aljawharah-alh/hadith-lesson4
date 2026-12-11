@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مختبر القيم النبوية: معاني مفردات حديث فضل الصبر على المسألة</title>
+<!-- خطوط عربية عصرية واضحة للشاشات والعرض التفاعلي -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<!-- تحميل Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Cairo', 'Tajawal', 'sans-serif'],
+tajawal: ['Tajawal', 'sans-serif'],
+},
+colors: {
+lab: {
+bg: '#F8FAFC',
+beige: '#FAF7F0',
+sky: '#E0F2FE',
+mint: '#DCFCE7',
+}
+}
+}
+}
+};
+</script>
+<style>
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+font-family: 'Cairo', 'Tajawal', sans-serif;
+background: radial-gradient(circle at 50% 15%, #FFFFFF 0%, #F0F9FF 45%, #FAF7F0 100%);
+color: #0F172A;
+overflow-x: hidden;
+min-height: 100vh;
+}
+
+/* شبكة مختبرية هندسية ناعمة في الخلفية */
+.lab-grid-bg {
+background-image:
+linear-gradient(to right, rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+background-size: 38px 38px;
+}
+
+/* دوران بطيء للرموز الذرية في الخلفية (خالية تماماً من ذوات الأرواح) */
+@keyframes spinAtom {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+.atom-rotate {
+animation: spinAtom 36s linear infinite;
+}
+
+/* =========================================================
+حركة الفقاعات الزجاجية ثلاثية الأبعاد الصاعدة من المحاليل
+========================================================= */
+@keyframes riseAndSway {
+0% {
+transform: translate3d(0, 140px, 0) scale(0.45);
+opacity: 0;
+}
+12% {
+opacity: 1;
+transform: translate3d(var(--sway-a, 10px), 65px, 0) scale(0.92);
+}
+35% {
+transform: translate3d(var(--sway-b, -14px), -45px, 0) scale(1);
+}
+60% {
+transform: translate3d(var(--sway-a, 12px), -165px, 0) scale(1.02);
+}
+85% {
+opacity: 1;
+transform: translate3d(var(--sway-b, -10px), -275px, 0) scale(0.98);
+}
+100% {
+transform: translate3d(0, -345px, 0) scale(0.75);
+opacity: 0;
+}
+}
+
+/* فقاعات دقيقة في الخلفية تصعد باستمرار */
+@keyframes microBubbleRise {
+0% {
+transform: translateY(0) scale(0.6);
+opacity: 0;
+}
+20% {
+opacity: 0.75;
+}
+85% {
+opacity: 0.6;
+}
+100% {
+transform: translateY(-420px) scale(1.15);
+opacity: 0;
+}
+}
+
+.micro-bubble {
+position: absolute;
+bottom: 75px;
+border-radius: 9999px;
+background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(186,230,253,0.45) 60%, rgba(56,189,248,0.15) 100%);
+box-shadow: inset -2px -2px 5px rgba(2, 132, 199, 0.25), 0 0 8px rgba(255,255,255,0.8);
+pointer-events: none;
+animation: microBubbleRise var(--dur, 6s) ease-in infinite;
+animation-delay: var(--delay, 0s);
+}
+
+/* الفقاعة التفاعلية ثلاثية الأبعاد الحاملة للمفردة */
+.vocab-bubble-3d {
+position: absolute;
+bottom: 88px;
+border-radius: 9999px;
+cursor: pointer;
+user-select: none;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 12px;
+transition: filter 0.25s ease, box-shadow 0.25s ease;
+animation: riseAndSway var(--float-dur, 11s) ease-in-out infinite;
+animation-delay: var(--float-delay, 0s);
+will-change: transform, opacity;
+z-index: 20;
+}
+
+/* إيقاف الصعود مؤقتاً عند التحويم لتسهيل النقر بالماوس أو اللمس */
+.vocab-bubble-3d:hover,
+.vocab-bubble-3d:focus-visible {
+animation-play-state: paused;
+filter: brightness(1.06) saturate(1.15);
+z-index: 40;
+}
+
+/* انعكاس الضوء العلوي على الفقاعة الزجاجية 3D */
+.vocab-bubble-3d::before {
+content: '';
+position: absolute;
+top: 12%;
+right: 18%;
+width: 30%;
+height: 18%;
+border-radius: 9999px;
+background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.1));
+transform: rotate(-28deg);
+pointer-events: none;
+}
+
+/* انعكاس ضوئي سفلي خافت */
+.vocab-bubble-3d::after {
+content: '';
+position: absolute;
+bottom: 10%;
+left: 22%;
+width: 22%;
+height: 10%;
+border-radius: 9999px;
+background: rgba(255,255,255,0.55);
+transform: rotate(-25deg);
+pointer-events: none;
+}
+
+/* حركة تموج سطح المحلول داخل الدورق */
+@keyframes solutionWave {
+0%, 100% { transform: scaleY(1) translateY(0); }
+50% { transform: scaleY(1.04) translateY(-2px); }
+}
+.solution-glow {
+animation: solutionWave 3s ease-in-out infinite;
+}
+
+/* توهج وتفاعل الدورق عند النقر */
+@keyframes flaskPulse {
+0% { transform: scale(1); }
+45% { transform: scale(1.08); }
+100% { transform: scale(1); }
+}
+.flask-reacting {
+animation: flaskPulse 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ظهور بطاقة المعنى 3D */
+@keyframes cardPopIn {
+0% { opacity: 0; transform: scale(0.9) translateY(16px); }
+100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.card-3d-enter {
+animation: cardPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+</style>
+</head>
+<body class="lab-grid-bg flex flex-col justify-between">
+
+<!-- رموز ذرية هندسية في الخلفية -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-30">
+<svg class="w-44 h-44 text-sky-300 absolute -top-8 -right-8 atom-rotate" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8">
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(30 50 50)" />
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(90 50 50)" />
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(150 50 50)" />
+<circle cx="50" cy="50" r="5" fill="currentColor" />
+</svg>
+<svg class="w-52 h-52 text-emerald-300 absolute top-1/3 -left-12 atom-rotate" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8">
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(15 50 50)" />
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(75 50 50)" />
+<ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(135 50 50)" />
+<circle cx="50" cy="50" r="5" fill="currentColor" />
+</svg>
+</div>
+
+<!-- =========================================================
+الترويسة العلوية وشريط التحكم
+========================================================= -->
+<header class="relative z-30 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-2">
+<div class="bg-white/90 backdrop-blur-md border-2 border-sky-200/80 rounded-3xl shadow-sm px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+
+<!-- العنوان وبيانات الدرس -->
+<div class="flex items-center gap-3.5 text-center sm:text-right flex-col sm:flex-row">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-100 via-white to-emerald-100 border-2 border-sky-200 flex items-center justify-center shrink-0 shadow-inner">
+<svg class="w-8 h-8 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 3h6" />
+<path d="M10 3v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9.5V3" />
+<path d="M7 15.5h10" stroke="#10B981" stroke-width="2.5" />
+<circle cx="11" cy="18" r="1.1" fill="#10B981" stroke="none" />
+<circle cx="14.2" cy="17.2" r="1.3" fill="#0284C7" stroke="none" />
+</svg>
+</div>
+<div>
+<div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 px-3 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold mb-1">
+<span>مادة الحديث • الصف الثاني المتوسط</span>
+<span>•</span>
+<span>إعداد المعلمة: أ. نوف الهذيلي</span>
+</div>
+<h1 class="text-xl sm:text-2xl lg:text-[26px] font-black text-slate-800 tracking-tight leading-snug">
+مختبر القيم النبوية: <span class="text-sky-700">معاني مفردات حديث فضل الصبر على المسألة</span>
+</h1>
+</div>
+</div>
+
+<!-- أزرار التحكم التفاعلية للمعلمة -->
+<div class="flex flex-wrap items-center justify-center gap-2">
+<!-- عداد الكشف -->
+<div class="px-3.5 py-2 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+<span>🧪</span>
+<span>المكتشف:</span>
+<span id="discoveredCounter" class="text-emerald-700 font-black">0 / 6</span>
+</div>
+
+<!-- زر كتم/تفعيل الصوت -->
+<button id="soundBtn" onclick="toggleSound()" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95 shadow-2xs" title="تفعيل أو كتم المؤثرات الصوتية">
+<span id="soundIcon">🔊</span>
+<span id="soundText" class="hidden sm:inline">الصوت</span>
+</button>
+
+<!-- زر إظهار جميع المعاني -->
+<button onclick="openAllMeaningsModal()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95 shadow-sm">
+<span>📋</span>
+<span>إظهار جميع المعاني</span>
+</button>
+
+<!-- زر إعادة التفاعل -->
+<button onclick="resetLaboratory()" class="px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95">
+<span>🔄</span>
+<span>إعادة التفاعل</span>
+</button>
+</div>
+</div>
+
+<!-- بطاقة نص الحديث الشريف المقرر كاملاً بالتشكيل -->
+<div class="mt-2.5 bg-gradient-to-l from-sky-50/95 via-white/95 to-emerald-50/95 border-2 border-sky-200/80 rounded-2xl px-4 py-2.5 shadow-2xs text-center">
+<p class="text-sm sm:text-base lg:text-lg font-black text-slate-800 leading-relaxed">
+عَنْ حَكِيمِ بْنِ حِزَامٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ:
+<span class="text-sky-800">«اليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى، وَابْدَأْ بِمَنْ تَعُولُ، وَخَيْرُ الصَّدَقَةِ عَنْ ظَهْرِ غِنًى، وَمَنْ يَسْتَعْفِفْ يُعِفَّهُ اللَّهُ، وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ»</span>.
+</p>
+<p class="text-xs font-bold text-emerald-700 mt-1">
+انقري على أي فقاعة متصاعدة أو دورق في الأسفل للكشف عن معنى المفردة النبوية
+</p>
+</div>
+</header>
+
+<!-- =========================================================
+منطقة التفاعل الرئيسية: الفقاعات الصاعدة + الدوارق والمخابير 3D
+========================================================= -->
+<main class="relative z-10 max-w-7xl w-full mx-auto px-2 sm:px-6 flex-grow flex flex-col justify-end">
+
+<!-- مسرح المختبر -->
+<div id="labStage" class="relative w-full h-[490px] sm:h-[520px] lg:h-[540px] rounded-3xl overflow-hidden flex flex-col justify-end">
+<!-- حاوية الفقاعات الدقيقة الخلفية -->
+<div id="microBubblesLayer" class="absolute inset-0 pointer-events-none z-0"></div>
+
+<!-- حاوية الفقاعات الست التفاعلية ثلاثية الأبعاد -->
+<div id="bubblesLayer" class="absolute inset-0 z-20 pointer-events-none">
+<!-- يتم توليد الفقاعات الـ 6 برمجياً فوق الدوارق -->
+</div>
+
+<!-- صف الدوارق والمخابير الزجاجية الستة ثلاثية الأبعاد في أسفل الشاشة -->
+<div id="flasksRow" class="relative z-30 w-full max-w-5xl mx-auto px-2 sm:px-6 pb-3 pt-2 grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 items-end">
+<!-- يتم توليد الدوارق الـ 6 برمجياً -->
+</div>
+
+<!-- رف المختبر الزجاجي السفلي 3D -->
+<div class="relative z-30 w-full h-5 bg-gradient-to-b from-sky-100/90 via-white to-slate-200 border-t-2 border-sky-300/80 rounded-b-3xl shadow-md"></div>
+</div>
+</main>
+
+<!-- التذييل -->
+<footer class="relative z-20 max-w-7xl w-full mx-auto px-4 py-2.5 text-center">
+<p class="text-xs text-slate-500 font-bold">
+مبادرة «بيئة تعلم بلا حدود» • حديث حكيم بن حزام رضي الله عنه • إعداد المعلمة: أ. نوف الهذيلي
+</p>
+</footer>
+
+<!-- =========================================================
+بطاقة الكشف ثلاثية الأبعاد عند النقر على فقاعة أو دورق (Single Term Modal)
+========================================================= -->
+<div id="termModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'termModal')">
+<div class="bg-white/95 backdrop-blur-xl border-2 border-sky-200 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden card-3d-enter relative">
+
+<!-- شريط علوي متدرج حسب لون المحلول -->
+<div id="modalTopBar" class="p-5 sm:p-6 bg-gradient-to-l from-sky-100 to-emerald-50 border-b border-sky-200 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div id="modalTermBadge" class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-sky-200 flex items-center justify-center text-2xl">
+🫧
+</div>
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-1">
+✓ تم الكشف في المختبر
+</span>
+<h2 id="modalWordTitle" class="text-2xl sm:text-3xl font-black text-slate-800">
+اليَدُ العُلْيَا
+</h2>
+</div>
+</div>
+<button onclick="closeTermModal()" class="w-10 h-10 rounded-2xl bg-white/90 hover:bg-rose-50 border border-slate-200 text-slate-600 hover:text-rose-700 font-black text-lg flex items-center justify-center transition">
+✕
+</button>
+</div>
+
+<!-- محتوى المعنى والشرح -->
+<div class="p-5 sm:p-6 space-y-4">
+<!-- المعنى المعتمد في الكتاب -->
+<div class="p-4 rounded-2xl bg-sky-50/80 border-2 border-sky-200/80">
+<div class="text-xs font-extrabold text-sky-700 mb-1 flex items-center gap-1.5">
+<span>📖</span>
+<span>المعنى في الدرس:</span>
+</div>
+<p id="modalMeaningText" class="text-lg sm:text-xl font-black text-slate-800 leading-relaxed">
+المُنفقة المُعطية المتعففة.
+</p>
+</div>
+
+
+<!-- أزرار التنقل بين المفردات -->
+<div class="pt-2 flex items-center justify-between gap-2">
+<button onclick="navigateTerm(-1)" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+→ المفردة السابقة
+</button>
+<button onclick="closeTermModal()" class="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+متابعة التجربة
+</button>
+<button onclick="navigateTerm(1)" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+المفردة التالية ←
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- =========================================================
+نافذة ملخص جميع المعاني التسعة (Show All Meanings Modal)
+========================================================= -->
+<div id="allMeaningsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'allMeaningsModal')">
+<div class="bg-[#FFFDF9] border-2 border-emerald-300 rounded-3xl max-w-5xl w-full shadow-2xl overflow-hidden card-3d-enter my-auto">
+
+<div class="p-5 sm:p-6 bg-gradient-to-l from-emerald-100 via-sky-50 to-amber-50 border-b border-emerald-200 flex items-center justify-between gap-3">
+<div>
+<span class="inline-block px-3 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-xs font-extrabold mb-1">
+بطاقة المراجعة الشاملة • حديث حكيم بن حزام رضي الله عنه
+</span>
+<h2 class="text-xl sm:text-2xl font-black text-slate-800">
+معاني مفردات حديث «فضل الصبر على المسألة» (٦ مفردات)
+</h2>
+</div>
+<button onclick="closeAllMeaningsModal()" class="w-10 h-10 rounded-2xl bg-white/90 hover:bg-rose-50 border border-slate-200 text-slate-600 font-black text-lg flex items-center justify-center transition">
+✕
+</button>
+</div>
+
+<div class="p-4 sm:p-6 max-h-[72vh] overflow-y-auto">
+<div id="allMeaningsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+<!-- تُملأ برمجياً بالمفردات الست المقررة -->
+</div>
+</div>
+
+<div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2">
+<span class="text-xs font-bold text-slate-600">إعداد المعلمة: أ. نوف الهذيلي • الصف الثاني المتوسط</span>
+<button onclick="closeAllMeaningsModal()" class="px-5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+إغلاق الملخص
+</button>
+</div>
+</div>
+</div>
+
+<!-- =========================================================
+المنطق البرمجي التفاعلي (JavaScript)
+========================================================= -->
+<script>
+// 1. بيانات المفردات الست المقررة حصرياً في نص الحديث بكتاب الصف الثاني المتوسط
+const vocabularyTerms = [
+{
+id: 0,
+word: "اليَدُ العُلْيَا",
+meaning: "المعطية المنفقة المتعففة.",
+example: "مدح النبي ﷺ اليد المعطية وفضّلها على اليد الآخذة؛ لما في العطاء من إحسانٍ ونفعٍ للمجتمع وعزة نفس.",
+liquidHex: "#38BDF8",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #BAE6FD 48%, #0284C7 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(3, 105, 161, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(2, 132, 199, 0.28)",
+textColor: "#0C4A6E",
+flaskType: "erlenmeyer",
+floatDur: "10.5s",
+floatDelay: "0s",
+swayA: "12px",
+swayB: "-14px"
+},
+{
+id: 1,
+word: "اليَدُ السُّفْلَى",
+meaning: "الآخذة السائلة.",
+example: "هي يد السائل الذي يمد يده للناس طلباً للمال دون حاجة ملحة، وفيها ذلٌ واتكالية.",
+liquidHex: "#F59E0B",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FDE68A 48%, #D97706 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(180, 83, 9, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(217, 119, 6, 0.28)",
+textColor: "#78350F",
+flaskType: "beaker",
+floatDur: "11.6s",
+floatDelay: "1.4s",
+swayA: "-13px",
+swayB: "11px"
+},
+{
+id: 2,
+word: "بِمَنْ تَعُولُ",
+meaning: "من تلزمك نفقته من الأهل والأولاد.",
+example: "في قوله ﷺ: «وابدأ بمن تعول»؛ أي قدّم النفقة الواجبة على أهلك وأولادك ومن تحت رعايتك قبل التصدق على غيرهم.",
+liquidHex: "#10B981",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #A7F3D0 48%, #059669 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(6, 95, 70, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(5, 150, 105, 0.28)",
+textColor: "#064E3B",
+flaskType: "round",
+floatDur: "10.2s",
+floatDelay: "2.6s",
+swayA: "14px",
+swayB: "-10px"
+},
+{
+id: 3,
+word: "عَنْ ظَهْرِ غِنًى",
+meaning: "ما فضل وزاد عن حاجتك وحاجة من تعول.",
+example: "أفضل الصدقة ما أخرجه المسلم بعد كفاية نفسه وأسرته حتى لا يضطر هو بعد ذلك إلى سؤال الناس.",
+liquidHex: "#14B8A6",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #99F6E4 48%, #0D9488 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(17, 94, 89, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(13, 148, 136, 0.28)",
+textColor: "#134E4A",
+flaskType: "erlenmeyer",
+floatDur: "12.0s",
+floatDelay: "0.8s",
+swayA: "-11px",
+swayB: "15px"
+},
+{
+id: 4,
+word: "يَسْتَعْفِفْ",
+meaning: "يطلب العفة ويكف نفسه عن الحرام وسؤال الناس.",
+example: "قوله ﷺ: «ومن يستعفف يعفه الله»؛ أي من يصون نفسه عن طلب الناس يحفظه الله ويعينه على العفة.",
+liquidHex: "#8B5CF6",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #DDD6FE 48%, #7C3AED 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(91, 33, 182, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(124, 58, 237, 0.26)",
+textColor: "#4C1D95",
+flaskType: "beaker",
+floatDur: "11.0s",
+floatDelay: "3.1s",
+swayA: "10px",
+swayB: "-14px"
+},
+{
+id: 5,
+word: "يَسْتَغْنِ",
+meaning: "يكتفِ بما رزقه الله ولا يتطلع لما في أيدي الناس.",
+example: "قوله ﷺ: «ومن يستغنِ يغنه الله»؛ فمن قنع بما قسم الله له رزقه الله غنى النفس والبركة في المال.",
+liquidHex: "#EC4899",
+bubbleBg: "radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FBCFE8 48%, #DB2777 100%)",
+bubbleShadow: "inset -10px -12px 20px rgba(157, 23, 77, 0.35), inset 6px 8px 14px rgba(255, 255, 255, 0.95), 0 14px 25px rgba(219, 39, 119, 0.25)",
+textColor: "#831843",
+flaskType: "round",
+floatDur: "12.3s",
+floatDelay: "1.9s",
+swayA: "-14px",
+swayB: "10px"
+}
+];
+
+// حالة التفاعل
+let discoveredIds = new Set();
+let currentTermId = 0;
+let soundEnabled = true;
+let audioCtx = null;
+
+// 2. نظام المؤثرات الصوتية البرمجية الخفيفة (Web Audio API - صوت فقاعات ونغمة كشف ناعمة)
+function initAudio() {
+if (!audioCtx) {
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+if (AudioContext) audioCtx = new AudioContext();
+}
+if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playBubbleSound(type = 'pop') {
+if (!soundEnabled) return;
+try {
+initAudio();
+if (!audioCtx) return;
+const now = audioCtx.currentTime;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+
+if (type === 'pop') {
+// صوت فقاعة مائية متفجرة بنعومة
+osc.type = 'sine';
+osc.frequency.setValueAtTime(420, now);
+osc.frequency.exponentialRampToValueAtTime(920, now + 0.14);
+gain.gain.setValueAtTime(0.11, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+osc.start(now);
+osc.stop(now + 0.16);
+} else if (type === 'reset') {
+osc.type = 'sine';
+osc.frequency.setValueAtTime(660, now);
+osc.frequency.exponentialRampToValueAtTime(440, now + 0.15);
+gain.gain.setValueAtTime(0.08, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+osc.start(now);
+osc.stop(now + 0.16);
+}
+} catch (e) {
+// تجاهل قيود الصوت في المتصفح
+}
+}
+
+function toggleSound() {
+soundEnabled = !soundEnabled;
+document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+if (soundEnabled) playBubbleSound('pop');
+}
+
+// 3. توليد رسم SVG لدورق أو مخبار زجاجي ثلاثي الأبعاد يحتوي على محلول ملون متوهج
+function createFlaskSVG(term, isDiscovered) {
+const gradId = `solGrad_${term.id}`;
+const glassGradId = `glassGrad_${term.id}`;
+const glowFilterId = `glow_${term.id}`;
+
+if (term.flaskType === 'erlenmeyer') {
+// دورق مخروطي (Erlenmeyer Flask)
+return `
+<svg viewBox="0 0 110 130" class="w-20 h-24 sm:w-24 sm:h-28 mx-auto drop-shadow-md overflow-visible">
+<defs>
+<linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+<stop offset="25%" stop-color="${term.liquidHex}" stop-opacity="0.85" />
+<stop offset="100%" stop-color="${term.liquidHex}" stop-opacity="1" />
+</linearGradient>
+<linearGradient id="${glassGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+<stop offset="30%" stop-color="#E0F2FE" stop-opacity="0.25" />
+<stop offset="85%" stop-color="#BAE6FD" stop-opacity="0.45" />
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.9" />
+</linearGradient>
+<filter id="${glowFilterId}" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="${term.liquidHex}" flood-opacity="0.55" />
+</filter>
+</defs>
+
+<!-- المحلول المتوهج داخل الدورق -->
+<path d="M35 66 L75 66 L93 108 Q96 116 86 118 L24 118 Q14 116 17 108 Z"
+fill="url(#${gradId})" filter="url(#${glowFilterId})" class="solution-glow" />
+<!-- سطح المحلول البيضاوي 3D -->
+<ellipse cx="55" cy="66" rx="20" ry="4" fill="#FFFFFF" fill-opacity="0.7" />
+<!-- فقاعات صغيرة داخل المحلول -->
+<circle cx="44" cy="96" r="3" fill="#FFFFFF" fill-opacity="0.75" />
+<circle cx="62" cy="86" r="2.3" fill="#FFFFFF" fill-opacity="0.8" />
+<circle cx="54" cy="105" r="3.5" fill="#FFFFFF" fill-opacity="0.65" />
+
+<!-- هيكل الدورق الزجاجي 3D -->
+<path d="M43 16 L43 44 L16 108 Q13 117 24 119 L86 119 Q97 117 94 108 L67 44 L67 16"
+fill="url(#${glassGradId})" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" />
+<!-- فوهة الدورق العلوية -->
+<ellipse cx="55" cy="16" rx="14" ry="3.5" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+<!-- لمعة زجاجية جانبية -->
+<path d="M47 24 L47 45 L26 98" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8" />
+</svg>
+`;
+} else if (term.flaskType === 'beaker') {
+// كأس مخبري مدرج (Graduated Beaker)
+return `
+<svg viewBox="0 0 110 130" class="w-20 h-24 sm:w-24 sm:h-28 mx-auto drop-shadow-md overflow-visible">
+<defs>
+<linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+<stop offset="22%" stop-color="${term.liquidHex}" stop-opacity="0.85" />
+<stop offset="100%" stop-color="${term.liquidHex}" stop-opacity="1" />
+</linearGradient>
+<linearGradient id="${glassGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+<stop offset="35%" stop-color="#E0F2FE" stop-opacity="0.2" />
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85" />
+</linearGradient>
+<filter id="${glowFilterId}" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="${term.liquidHex}" flood-opacity="0.55" />
+</filter>
+</defs>
+
+<!-- المحلول المتوهج داخل الكأس -->
+<path d="M27 58 L83 58 L83 110 Q83 118 74 118 L36 118 Q27 118 27 110 Z"
+fill="url(#${gradId})" filter="url(#${glowFilterId})" class="solution-glow" />
+<ellipse cx="55" cy="58" rx="28" ry="4.5" fill="#FFFFFF" fill-opacity="0.72" />
+<!-- فقاعات داخل المحلول -->
+<circle cx="42" cy="84" r="3" fill="#FFFFFF" fill-opacity="0.75" />
+<circle cx="66" cy="95" r="2.5" fill="#FFFFFF" fill-opacity="0.8" />
+<circle cx="52" cy="103" r="3.2" fill="#FFFFFF" fill-opacity="0.65" />
+
+<!-- جسم الكأس الزجاجي -->
+<path d="M24 24 L26 110 Q26 119 36 119 L74 119 Q84 119 84 110 L86 24"
+fill="url(#${glassGradId})" stroke="#64748B" stroke-width="2.2" />
+<!-- فوهة الكأس -->
+<ellipse cx="55" cy="24" rx="31" ry="4.5" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+<!-- خطوط التدريج المخبرية -->
+<line x1="68" y1="46" x2="78" y2="46" stroke="#475569" stroke-width="1.6" />
+<line x1="71" y1="68" x2="78" y2="68" stroke="#475569" stroke-width="1.6" />
+<line x1="68" y1="90" x2="78" y2="90" stroke="#475569" stroke-width="1.6" />
+<!-- لمعة زجاجية -->
+<line x1="33" y1="34" x2="33" y2="108" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8" />
+</svg>
+`;
+} else {
+// دورق كروي القاع (Round-Bottom Flask)
+return `
+<svg viewBox="0 0 110 130" class="w-20 h-24 sm:w-24 sm:h-28 mx-auto drop-shadow-md overflow-visible">
+<defs>
+<linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+<stop offset="25%" stop-color="${term.liquidHex}" stop-opacity="0.85" />
+<stop offset="100%" stop-color="${term.liquidHex}" stop-opacity="1" />
+</linearGradient>
+<linearGradient id="${glassGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+<stop offset="35%" stop-color="#E0F2FE" stop-opacity="0.2" />
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85" />
+</linearGradient>
+<filter id="${glowFilterId}" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="${term.liquidHex}" flood-opacity="0.55" />
+</filter>
+</defs>
+
+<!-- المحلول المتوهج داخل الدورق الكروي -->
+<path d="M23 74 A 34 34 0 1 0 87 74 Z"
+fill="url(#${gradId})" filter="url(#${glowFilterId})" class="solution-glow" />
+<ellipse cx="55" cy="74" rx="32" ry="4.5" fill="#FFFFFF" fill-opacity="0.72" />
+<!-- فقاعات داخل المحلول -->
+<circle cx="45" cy="94" r="3" fill="#FFFFFF" fill-opacity="0.8" />
+<circle cx="63" cy="88" r="2.4" fill="#FFFFFF" fill-opacity="0.75" />
+<circle cx="55" cy="105" r="3.4" fill="#FFFFFF" fill-opacity="0.7" />
+
+<!-- عنق وجسم الدورق الكروي -->
+<path d="M44 16 L44 50 A 35 35 0 1 0 66 50 L66 16"
+fill="url(#${glassGradId})" stroke="#64748B" stroke-width="2.2" />
+<ellipse cx="55" cy="16" rx="12" ry="3.2" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+<!-- قاعدة تثبيت صغيرة -->
+<path d="M38 118 L72 118" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
+<!-- لمعة زجاجية منحنية -->
+<path d="M33 66 A 26 26 0 0 0 36 98" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.82" />
+</svg>
+`;
+}
+}
+
+// 4. توليد الفقاعات الدقيقة الخلفية (Ambient Micro-Bubbles)
+function renderMicroBubbles() {
+const layer = document.getElementById('microBubblesLayer');
+layer.innerHTML = '';
+const count = 26;
+for (let i = 0; i < count; i++) {
+const b = document.createElement('span');
+b.className = 'micro-bubble';
+const size = Math.floor(Math.random() * 14) + 6; // 6px to 20px
+const left = Math.random() * 94 + 3; // 3% to 97%
+const dur = (Math.random() * 5 + 5).toFixed(1) + 's';
+const delay = (Math.random() * 6).toFixed(1) + 's';
+
+b.style.width = `${size}px`;
+b.style.height = `${size}px`;
+b.style.left = `${left}%`;
+b.style.setProperty('--dur', dur);
+b.style.setProperty('--delay', delay);
+layer.appendChild(b);
+}
+}
+
+// 5. بناء مشهد المختبر: الدوارق في الأسفل والفقاعات الصاعدة منها
+function renderLabScene() {
+const flasksRow = document.getElementById('flasksRow');
+const bubblesLayer = document.getElementById('bubblesLayer');
+flasksRow.innerHTML = '';
+bubblesLayer.innerHTML = '';
+
+// تحديث العداد
+document.getElementById('discoveredCounter').textContent = `${discoveredIds.size} / ${vocabularyTerms.length}`;
+
+vocabularyTerms.forEach((term, index) => {
+const isDiscovered = discoveredIds.has(term.id);
+
+// أ) إنشاء بطاقة الدورق في الصف السفلي
+const flaskWrapper = document.createElement('div');
+flaskWrapper.id = `flask-box-${term.id}`;
+flaskWrapper.onclick = () => triggerTermReveal(term.id);
+flaskWrapper.className = `group cursor-pointer flex flex-col items-center justify-end p-1.5 sm:p-2 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 ${
+isDiscovered
+? 'bg-emerald-50/85 border border-emerald-300 shadow-xs'
+: 'bg-white/60 hover:bg-white/95 border border-transparent hover:border-sky-200'
+}`;
+
+flaskWrapper.innerHTML = `
+<div class="relative w-full">
+${
+isDiscovered
+? `<span class="absolute -top-1 right-1 z-20 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black shadow-2xs">✓ تم الكشف</span>`
+: `<span class="absolute -top-1 right-1 z-20 px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold opacity-80 group-hover:opacity-100">${index + 1}</span>`
+}
+${createFlaskSVG(term, isDiscovered)}
+</div>
+<span class="mt-1 text-center text-[11px] sm:text-xs font-black text-slate-800 line-clamp-1 px-1">
+${term.word}
+</span>
+`;
+flasksRow.appendChild(flaskWrapper);
+
+// ب) إنشاء الفقاعة الزجاجية ثلاثية الأبعاد الصاعدة من هذا الدورق
+const total = vocabularyTerms.length;
+// توزيع متمركز متطابق مع حاوية الدوارق الستة (max-w-5xl)
+const rightPercent = ((index + 0.5) / total) * 82 + 9;
+
+const bubble = document.createElement('button');
+bubble.type = 'button';
+bubble.id = `bubble-node-${term.id}`;
+bubble.onclick = () => triggerTermReveal(term.id);
+bubble.className = 'vocab-bubble-3d pointer-events-auto focus:outline-none';
+bubble.style.right = `calc(${rightPercent}% - 58px)`;
+bubble.style.width = '116px';
+bubble.style.height = '116px';
+bubble.style.background = term.bubbleBg;
+bubble.style.boxShadow = isDiscovered
+? `${term.bubbleShadow}, 0 0 0 3px #10B981`
+: term.bubbleShadow;
+bubble.style.setProperty('--float-dur', term.floatDur);
+bubble.style.setProperty('--float-delay', term.floatDelay);
+bubble.style.setProperty('--sway-a', term.swayA);
+bubble.style.setProperty('--sway-b', term.swayB);
+
+bubble.innerHTML = `
+<span class="font-black text-base sm:text-[17px] leading-tight px-1 drop-shadow-2xs" style="color: ${term.textColor};">
+${term.word}
+</span>
+<span class="mt-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
+isDiscovered
+? 'bg-emerald-600 text-white'
+: 'bg-white/85 text-slate-700'
+}">
+${isDiscovered ? 'تم الكشف ✓' : 'انقري للكشف'}
+</span>
+`;
+
+bubblesLayer.appendChild(bubble);
+});
+}
+
+// 6. التفاعل عند النقر على فقاعة أو دورق
+function triggerTermReveal(termId) {
+playBubbleSound('pop');
+currentTermId = termId;
+discoveredIds.add(termId);
+
+// تأثير نبض التفاعل على الدورق المقابل
+const flaskEl = document.getElementById(`flask-box-${termId}`);
+if (flaskEl) {
+flaskEl.classList.remove('flask-reacting');
+void flaskEl.offsetWidth; // إعادة تفعيل الحركة
+flaskEl.classList.add('flask-reacting');
+}
+
+renderLabScene();
+openTermModal(termId);
+}
+
+// 7. فتح بطاقة المعنى 3D
+function openTermModal(termId) {
+const term = vocabularyTerms[termId];
+document.getElementById('modalWordTitle').textContent = term.word;
+document.getElementById('modalWordTitle').style.color = term.textColor;
+document.getElementById('modalMeaningText').textContent = term.meaning;
+
+const badge = document.getElementById('modalTermBadge');
+badge.style.background = term.bubbleBg;
+badge.textContent = '🫧';
+
+const modal = document.getElementById('termModal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+
+function closeTermModal() {
+const modal = document.getElementById('termModal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+
+function navigateTerm(step) {
+const nextId = (currentTermId + step + vocabularyTerms.length) % vocabularyTerms.length;
+triggerTermReveal(nextId);
+}
+
+// 8. فتح نافذة ملخص جميع المعاني
+function openAllMeaningsModal() {
+playBubbleSound('pop');
+const grid = document.getElementById('allMeaningsGrid');
+grid.innerHTML = vocabularyTerms.map((term, idx) => {
+// اعتبارها مكتشفة عند عرض الملخص الشامل
+discoveredIds.add(term.id);
+return `
+<div class="p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-300 shadow-2xs flex flex-col justify-between transition">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="px-3 py-1 rounded-xl font-black text-base" style="background: ${term.bubbleBg}; color: ${term.textColor};">
+${idx + 1}. ${term.word}
+</span>
+<span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+تم الكشف ✓
+</span>
+</div>
+<p class="font-extrabold text-slate-800 text-sm sm:text-base mb-1.5">
+${term.meaning}
+</p>
+</div>
+</div>
+`;
+}).join('');
+
+renderLabScene();
+const modal = document.getElementById('allMeaningsModal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+
+function closeAllMeaningsModal() {
+const modal = document.getElementById('allMeaningsModal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+
+function closeModalOnBackdrop(event, modalId) {
+if (event.target.id === modalId) {
+if (modalId === 'termModal') closeTermModal();
+if (modalId === 'allMeaningsModal') closeAllMeaningsModal();
+}
+}
+
+// 9. إعادة التفاعل من البداية
+function resetLaboratory() {
+playBubbleSound('reset');
+discoveredIds.clear();
+renderMicroBubbles();
+renderLabScene();
+}
+
+// تشغيل المختبر عند اكتمال تحميل الصفحة
+window.onload = function () {
+renderMicroBubbles();
+renderLabScene();
+};
+</script>
+</body>
+</html>
